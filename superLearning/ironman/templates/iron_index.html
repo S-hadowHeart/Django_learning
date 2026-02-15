@@ -1,0 +1,32 @@
+{% load static tailwind_tags %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Super heros</title>
+        {% tailwind_css %}
+    </head>
+<body class="bg-gray-50 text-gray-900 font-sans leading-normal tracking-normal text-base items-center flex flex-col min-h-screen sm:p-10">
+    <h1 class="text-3xl text-center bg-green-500 "> {{heros.count}} super heros </h1>
+    {% block content %}
+    <div class="grid grid-cols-3 gap-4">
+    {% for hero in heros %}
+    <div class="bg-blue-500 rounded-lg w-50 p-4 shadow-md shadow-blue-500/50 hover:shadow-lg hover:shadow-blue-500 transition-shadow duration-200 ease-in-out">
+        <img class="rounded-full w-40 h-40" src="{{hero.image.url}}" alt="">
+        <h1>Name : {{hero.name}}</h1>
+        <p>Age: {{hero.age}}</p>
+        <p>Gender : {{hero.gender}}</p>
+        <p>Hobby : {{hero.hobby}}</p>
+        <a href="{% url 'contact_hero' hero.id %}">
+        <button class="bg-green-500 hover:bg-green-700 w-[100%] text-white py-2 px-4 rounded-lg"">
+            Contact
+            </button>
+        </a>
+    </div>
+    {% endfor %}
+    </div>
+    {% endblock %}
+</body>
+</html>

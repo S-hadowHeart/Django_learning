@@ -1,0 +1,25 @@
+{% load static tailwind_tags %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super heros</title>
+    {% tailwind_css %}
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans leading-normal tracking-normal text-base items-center flex flex-col min-h-screen sm:p-10">
+    <h1 class="text-3xl text-center bg-green-500 "> Contact {{hero.name}} </h1>
+    <div class="grid grid-cols-3 gap-4">
+        <div class="bg-blue-500 rounded-lg w-50 p-4 shadow-md shadow-blue-500/50 hover:shadow-lg hover:shadow-blue-500 transition-shadow duration-200 ease-in-out">
+            <img class="rounded-full w-40 h-40" src="{{hero.image.url}}" alt="">
+            <h1>Name : {{hero.name}}</h1>
+            <p>Age: {{hero.age}}</p>
+            <p>Gender : {{hero.gender}}</p>
+            <p>Hobby : {{hero.hobby}}</p>
+            <p>Description : {{hero.description}}</p>
+            <p> Phone : {{hero.phone}}</p>
+        </div>
+    </div>
+</body>
+</html>
